@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মাঠঘর - কৃষি উপকরণ দোকান | Mathghor Agricultural Store</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #1a7a3c;
+            --secondary-orange: #e67e22;
+            --light-green: #2d9e5f;
+            --dark-green: #0f5a2a;
+            --light-bg: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --white: #ffffff;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--light-bg);
+        }
+
+        /* ============ TOP BAR ============ */
+        .top-bar {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 12px 0;
+            font-size: 14px;
+            border-bottom: 3px solid var(--secondary-orange);
+        }
+
+        .top-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar-item i {
+            font-size: 16px;
+        }
+
+        .top-bar-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Tiro Bangla', serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            background-color: var(--light-bg);
+            border: 2px solid var(--primary-green);
+            border-radius: 25px;
+            padding: 8px 15px;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-light);
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: var(--primary-green);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .navbar-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-login, .btn-register {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login {
+            background-color: var(--light-bg);
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .btn-register {
+            background-color: var(--secondary-orange);
+            color: var(--white);
+        }
+
+        .btn-register:hover {
+            background-color: #d66a11;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* ============ CATEGORY MENU ============ */
+        .category-menu {
+            background-color: var(--primary-green);
+            padding: 15px 0;
+            overflow-x: auto;
+        }
+
+        .category-menu-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+
+        .category-item {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .category-item:hover {
+            background-color: var(--light-green);
+            transform: translateY(-2px);
+        }
+
+        .category-item.active {
+            background-color: var(--secondary-orange);
+        }
+
+        /* ============ HERO BANNER ============ */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background-color: rgba(230, 126, 34, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Tiro Bangla', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-orange);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #d66a11;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 20px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* ============ CATEGORY CARDS ============ */
+        .categories-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-family: 'Tiro Bangla', serif;
+            font-size: 36px;
+            color: var(--primary-green);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-green), var(--secondary-orange));
+            border-radius: 2px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-top: 4px solid var(--primary-green);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-top-color: var(--secondary-orange);
+        }
+
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .category-card h3 {
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .category-card p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .product-count {
+            display: inline-block;
+            background-color: var(--secondary-orange);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ============ PROMO BANNER ============ */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--secondary-orange) 0%, #d66a11 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            margin: 60px auto;
+            max-width: 1200px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .promo-banner h2 {
+            font-family: 'Tiro Bangla', serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .promo-banner p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .promo-discount {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* ============ PRODUCTS SECTION ============ */
+        .products-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--light-bg), #ecf0f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .product-price {
+            color: var(--secondary-orange);
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-seller {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .product-location {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add-cart {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--dark-green);
+        }
+
+        .btn-details {
+            background-color: var(--light-bg);
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+
+        .btn-details:hover {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        /* ============ HOW IT WORKS ============ */
+        .how-it-works {
+            background-color: var(--light-bg);
+            padding: 60px 20px;
+            margin: 60px 0;
+        }
+
+        .how-it-works-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .step p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ============ REVIEWS SECTION ============ */
+        .reviews-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--secondary-orange);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .review-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .review-rating {
+            color: #f39c12;
+            font-size: 14px;
+        }
+
+        .review-text {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* ============ APP DOWNLOAD BANNER ============ */
+        .app-banner {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            margin: 60px 0;
+        }
+
+        .app-banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .app-banner-text h2 {
+            font-family: 'Tiro Bangla', serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .app-banner-text p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--white);
+            color: var(--primary-green);
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .app-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .app-icon {
+            font-size: 20px;
+        }
+
+        .app-banner-image {
+            text-align: center;
+            font-size: 120px;
+        }
+
+        @media (max-width: 768px) {
+            .app-banner-content {
+                grid-template-columns: 1fr;
+            }
+
+            .app-banner-image {
+                font-size: 80px;
+            }
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 50px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--secondary-orange);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--secondary-orange);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary-orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .top-bar-left {
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .navbar-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                max-width: 100%;
+            }
+
+            .navbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .category-menu-content {
+                gap: 15px;
+                font-size: 13px;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .stat-card {
+                padding: 15px 20px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 15px;
+            }
+
+            .product-card {
+                animation-delay: 0.1s;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .promo-banner {
+                padding: 30px 20px;
+            }
+
+            .promo-banner h2 {
+                font-size: 24px;
+            }
+
+            .promo-discount {
+                font-size: 36px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .app-buttons {
+                flex-direction: column;
+            }
+
+            .app-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ============ SCROLL ANIMATIONS ============ */
+        .product-card {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0s; }
+        .product-card:nth-child(2) { animation-delay: 0.1s; }
+        .product-card:nth-child(3) { animation-delay: 0.2s; }
+        .product-card:nth-child(4) { animation-delay: 0.3s; }
+        .product-card:nth-child(5) { animation-delay: 0.4s; }
+        .product-card:nth-child(6) { animation-delay: 0.5s; }
+        .product-card:nth-child(7) { animation-delay: 0.6s; }
+        .product-card:nth-child(8) { animation-delay: 0.7s; }
+
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ TOP BAR ============ -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="top-bar-left">
+                <div class="top-bar-item">
+                    <span>📞</span>
+                    <span>হেল্পলাইন: ০১৭-XXXX-XXXX</span>
+                </div>
+                <div class="top-bar-item">
+                    <span>📧</span>
+                    <span>ইমেইল: info@mathghor.com</span>
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <span>সিরাজগঞ্জ, বাংলাদেশ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <div class="logo-icon">🌾</div>
+                <span>মাঠঘর</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="পণ্য খুঁজুন...">
+                <button>🔍</button>
+            </div>
+            <div class="navbar-right">
+                <button class="btn-login">লগইন</button>
+                <button class="btn-register">রেজিস্ট্রেশন</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ CATEGORY MENU ============ -->
+    <div class="category-menu">
+        <div class="category-menu-content">
+            <a href="#home" class="category-item active">🏠 হোম</a>
+            <a href="#fertilizer" class="category-item">🧪 সার</a>
+            <a href="#pesticides" class="category-item">🐛 কীটনাশক</a>
+            <a href="#seeds" class="category-item">🌱 বীজ</a>
+            <a href="#hormones" class="category-item">💊 হরমোন</a>
+            <a href="#organic" class="category-item">🌿 জৈব</a>
+            <a href="#wholesale" class="category-item">📦 পাইকারি</a>
+            <a href="#contact" class="category-item">📞 যোগাযোগ</a>
+        </div>
+    </div>
+
+    <!-- ============ HERO BANNER ============ -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>আপনার ক্ষেতের সফলতার সঙ্গী</h1>
+            <p>মানসম্পন্ন সার, বীজ এবং কীটনাশক সরাসরি আপনার দোরগোড়ায়</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">এখনই অর্ডার করুন</button>
+                <button class="btn-secondary">আরও জানুন</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-number">৫০০০+</span>
+                    <span class="stat-label">সন্তুষ্ট গ্রাহক</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">২০০+</span>
+                    <span class="stat-label">পণ্য ভ্যারাইটি</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">২৪/৭</span>
+                    <span class="stat-label">গ্রাহক সেবা</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CATEGORY CARDS ============ -->
+    <section class="categories-section">
+        <h2 class="section-title">আমাদের পণ্য বিভাগ</h2>
+        <div class="categories-grid">
+            <div class="category-card scroll-fade">
+                <span class="category-icon">🧪</span>
+                <h3>রাসায়নিক সার</h3>
+                <p>ইউরিয়া, TSP, DAP, MOP, NPK এবং আরও অনেক কিছু</p>
+                <span class="product-count">৩৫+ পণ্য</span>
+            </div>
+            <div class="category-card scroll-fade">
+                <span class="category-icon">🌿</span>
+                <h3>জৈব সার</h3>
+                <p>ভার্মি কম্পোস্ট, গোবর সার, হিউমিক এসিড</p>
+                <span class="product-count">২০+ পণ্য</span>
+            </div>
+            <div class="category-card scroll-fade">
+                <span class="category-icon">🐛</span>
+                <h3>বালাইনাশক</h3>
+                <p>কীটনাশক, ছত্রাকনাশক, আগাছানাশক এবং আরও</p>
+                <span class="product-count">৪৫+ পণ্য</span>
+            </div>
+            <div class="category-card scroll-fade">
+                <span class="category-icon">🌱</span>
+                <h3>বীজ</h3>
+                <p>ধান, সবজি, মসলা, ডাল এবং তেলবীজ</p>
+                <span class="product-count">৬০+ পণ্য</span>
+            </div>
+            <div class="category-card scroll-fade">
+                <span class="category-icon">💊</span>
+                <h3>হরমোন ও মাইক্রোনিউট্রিয়েন্ট</h3>
+                <p>গাছের বৃদ্ধি এবং পুষ্টির জন্য বিশেষ পণ্য</p>
+                <span class="product-count">২৫+ পণ্য</span>
+            </div>
+            <div class="category-card scroll-fade">
+                <span class="category-icon">📦</span>
+                <h3>পাইকারি অফার</h3>
+                <p>বাল্ক অর্ডারের জন্য বিশেষ ছাড় এবং সুবিধা</p>
+                <span class="product-count">সব পণ্য</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROMO BANNER ============ -->
+    <section class="promo-banner">
+        <h2>এই মৌসুমের বিশেষ অফার</h2>
+        <p>সমস্ত সার এবং কীটনাশকে অবিশ্বাস্য ছাড়</p>
+        <div class="promo-discount">৩০% পর্যন্ত ছাড়</div>
+        <button class="btn-primary">অফার দেখুন</button>
+    </section>
+
+    <!-- ============ FEATURED PRODUCTS ============ -->
+    <section class="products-section">
+        <h2 class="section-title">জনপ্রিয় পণ্য</h2>
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">🧪</div>
+                <div class="product-info">
+                    <div class="product-name">ইউরিয়া সার (৫০ কেজি)</div>
+                    <div class="product-price">৳ ১,২০০</div>
+                    <div class="product-seller">বিক্রেতা: মাঠঘর</div>
+                    <div class="product-location">📍 শাহজাদপুর, সিরাজগঞ্জ</div>
+                    <div class="product-actions">
+                        <button class="btn-small btn-add-cart">কার্টে যোগ করুন</button>
+                        <button class="btn-small btn-details">বিস্তারিত</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">🧪</div>
+                <div class="product-info">
+                    <div class="product-name">DAP সার (৫০ কেজি)</div>
+                    <div class="product-price">৳ ১,৮০০</div>
+                    <div class="product-seller">বিক্রেতা: মাঠঘর</div>
+                    <div class="product-location">📍 শাহজাদপুর, সিরাজগঞ্জ</div>
+                    <div class="product-actions">
+                        <button class="btn-small btn-add-cart">কার্টে যোগ করুন</button>
+                        <button class="btn-small btn-details">বিস্তারিত</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">🐛</div>
+                <div class="product-info">
+                    <div class="product-name">শক্তিশালী কীটনাশক (১ লিটার)</div>
+                    <div class="product-price">৳ ৪৫০</div>
+                    <div class="product-seller">বিক্রেতা: মাঠঘর</div>
+                    <div class="product-location">📍 শাহজাদপুর, সিরাজগঞ্জ</div>
+                    <div class="product-actions">
+                        <button class="btn-small btn-add-cart">কার্টে যোগ করুন</button>
+                        <button class="btn-small btn-details">বিস্তারিত</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image">🌱</div>
+                <div class="product-info">
+                    <div class="product-name">উন্নত জাতের ধান বীজ (১০ কেজি)</div>
+                    <div class="product-price">৳ ৬৫০</div>
+                    <div class="product-seller">বিক্রেতা: মাঠঘর</div>
+                    <div class="product-location">📍 শাহজাদপুর, সিরাজগঞ্জ</div>
+                    <div class="product-actions">
+                        <button class="btn-small btn-add-cart">কার্টে যোগ করুন</button>
+                        <button class="btn-small btn-details">বিস্তারিত</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <div class="product-image">🌿</div>
+                <div class="product-info">
+                    <div class="product-name">ভার্মি কম্পোস্ট (২০ কেজি)</div>
+                    <div class="product-price">৳ ৮০০</div>
+                    <div class="product-seller">বিক্রেতা: মাঠঘর</div>
+                    <div class="product-location">📍 শাহজাদপুর, সিরাজগঞ্জ</div>
+                    <div class="product-actions">
+                        <button class="btn-small btn-add-cart">কার্টে যোগ করুন</button>
+                        <button class="btn-small btn-details">বিস্তারিত</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <div class="product-image">🌱</div>
+                <div class="product-info">
+                    <div class="product-name">মিষ্টি কুমড়ার বীজ (৫০০ গ্রাম)</div>
+                    <div class="product-price">৳ ৩২০</div>
+                    <div class="product-seller">বিক্রেতা: মাঠঘর</div>
+                    <div class="product-location">📍 শাহজাদপুর, সিরাজগঞ্জ</div>
+                    <div class="product-actions">
+                        <button class="btn-small btn-add-cart">কার্টে যোগ করুন</button>
+                        <button class="btn-small btn-details">বিস্তারিত</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card">
+                <div class="product-image">🧪</div>
+                <div class="product-info">
+                    <div class="product-name">MOP সার (৫০ কেজি)</div>
+                    <div class="product-price">৳ ১,৫০০</div>
+                    <div class="product-seller">বিক্রেতা: মাঠঘর</div>
+                    <div class="product-location">📍 শাহজাদপুর, সিরাজগঞ্জ</div>
+                    <div class="product-actions">
+                        <button class="btn-small btn-add-cart">কার্টে যোগ করুন</button>
+                        <button class="btn-small btn-details">বিস্তারিত</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-card">
+                <div class="product-image">💊</div>
+                <div class="product-info">
+                    <div class="product-name">হিউমিক এসিড (১ লিটার)</div>
+                    <div class="product-price">৳ ৫৫০</div>
+                    <div class="product-seller">বিক্রেতা: মাঠঘর</div>
+                    <div class="product-location">📍 শাহজাদপুর, সিরাজগঞ্জ</div>
+                    <div class="product-actions">
+                        <button class="btn-small btn-add-cart">কার্টে যোগ করুন</button>
+                        <button class="btn-small btn-details">বিস্তারিত</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how-it-works">
+        <div class="how-it-works-content">
+            <h2 class="section-title">কীভাবে কাজ করে</h2>
+            <div class="steps-grid">
+                <div class="step scroll-fade">
+                    <div class="step-number">১</div>
+                    <h3>পণ্য নির্বাচন করুন</h3>
+                    <p>আমাদের বিশাল সংগ্রহ থেকে আপনার প্রয়োজনীয় পণ্য বেছে নিন</p>
+                </div>
+                <div class="step scroll-fade">
+                    <div class="step-number">২</div>
+                    <h3>অর্ডার করুন</h3>
+                    <p>সহজ অনলাইন প্রক্রিয়ায় আপনার অর্ডার নিশ্চিত করুন</p>
+                </div>
+                <div class="step scroll-fade">
+                    <div class="step-number">৩</div>
+                    <h3>দ্রুত ডেলিভারি</h3>
+                    <p>আমরা দ্রুততম সময়ে আপনার দোরগোড়ায় পৌঁছে দিই</p>
+                </div>
+                <div class="step scroll-fade">
+                    <div class="step-number">৪</div>
+                    <h3>সন্তুষ্টি নিশ্চিত</h3>
+                    <p>আমাদের গ্রাহক সেবা দল সবসময় আপনার সাহায্যের জন্য প্রস্তুত</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CUSTOMER REVIEWS ============ -->
+    <section class="reviews-section">
+        <h2 class="section-title">গ্রাহক পর্যালোচনা</h2>
+        <div class="reviews-grid">
+            <div class="review-card scroll-fade">
+                <div class="review-header">
+                    <div class="review-avatar">রফ</div>
+                    <div>
+                        <div class="review-name">রফিকুল ইসলাম</div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐ (৫/৫)</div>
+                    </div>
+                </div>
+                <div class="review-text">"মাঠঘর থেকে কেনা সার আমার ফসলের ফলন অনেক বেড়েছে। মানসম্পন্ন পণ্য এবং দ্রুত ডেলিভারি সত্যিই চমৎকার!"</div>
+            </div>
+
+            <div class="review-card scroll-fade">
+                <div class="review-header">
+                    <div class="review-avatar">ফা</div>
+                    <div>
+                        <div class="review-name">ফারহানা বেগম</div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐ (৫/৫)</div>
+                    </div>
+                </div>
+                <div class="review-text">"তাদের কীটনাশক ব্যবহার করে আমার শাকসবজির ক্ষতি অনেক কমেছে। দাম ও মান উভয়ই অসাধারণ এবং পরিবেশবান্ধব।"</div>
+            </div>
+
+            <div class="review-card scroll-fade">
+                <div class="review-header">
+                    <div class="review-avatar">করিম</div>
+                    <div>
+                        <div class="review-name">করিম আহমেদ</div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐ (৫/৫)</div>
+                    </div>
+                </div>
+                <div class="review-text">"মাঠঘরের বীজ সত্যিই উন্নত মানের। এই বছর আমার ধানের ফলন গত বছরের চেয়ে ৩০% বেশি হয়েছে। সবাইকে সুপারিশ করছি!"</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ APP DOWNLOAD BANNER ============ -->
+    <section class="app-banner">
+        <div class="app-banner-content">
+            <div class="app-banner-text">
+                <h2>মোবাইল অ্যাপ ডাউনলোড করুন</h2>
+                <p>যেকোনো সময়, যেকোনো জায়গা থেকে সহজেই অর্ডার করুন এবং ট্র্যাক করুন</p>
+                <div class="app-buttons">
+                    <button class="app-btn">
+                        <span class="app-icon">🍎</span>
+                        <span>App Store</span>
+                    </button>
+                    <button class="app-btn">
+                        <span class="app-icon">🤖</span>
+                        <span>Google Play</span>
+                    </button>
+                </div>
+            </div>
+            <div class="app-banner-image">📱</div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>মাঠঘর সম্পর্কে</h3>
+                <ul>
+                    <li><a href="#">আমাদের সম্পর্কে</a></li>
+                    <li><a href="#">আমাদের মিশন</a></li>
+                    <li><a href="#">ক্যারিয়ার</a></li>
+                    <li><a href="#">ব্লগ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>পণ্য ও সেবা</h3>
+                <ul>
+                    <li><a href="#">সার</a></li>
+                    <li><a href="#">কীটনাশক</a></li>
+                    <li><a href="#">বীজ</a></li>
+                    <li><a href="#">জৈব পণ্য</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>গ্রাহক সেবা</h3>
+                <ul>
+                    <li><a href="#">যোগাযোগ করুন</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">ডেলিভারি তথ্য</a></li>
+                    <li><a href="#">রিটার্ন নীতি</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>যোগাযোগ করুন</h3>
+                <p>📍 শাহজাদপুর, সিরাজগঞ্জ, বাংলাদেশ</p>
+                <p>📞 ০১৭-XXXX-XXXX</p>
+                <p>📧 info@mathghor.com</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">▶️</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; ২০২৬ মাঠঘর (Mathghor)। সর্বাধিকার সংরক্ষিত। | <a href="#" style="color: var(--secondary-orange);">গোপনীয়তা নীতি</a> | <a href="#" style="color: var(--secondary-orange);">শর্তাবলী</a></p>
+        </div>
+    </footer>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // Smooth scroll for category links
+        document.querySelectorAll('.category-item').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.category-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#home') {
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-fade').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Button click handlers
+        document.querySelectorAll('.btn-primary, .btn-secondary, .btn-add-cart, .btn-details').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const text = this.textContent.trim();
+                if (text === 'এখনই অর্ডার করুন' || text === 'কার্টে যোগ করুন') {
+                    alert('আপনার অর্ডার সফলভাবে কার্টে যোগ হয়েছে!');
+                } else if (text === 'বিস্তারিত') {
+                    alert('পণ্যের বিস্তারিত তথ্য পৃষ্ঠা খোলা হবে।');
+                } else if (text === 'আরও জানুন') {
+                    alert('আরও তথ্যের জন্য আমাদের সাথে যোগাযোগ করুন।');
+                }
+            });
+        });
+
+        // Login/Register buttons
+        document.querySelector('.btn-login').addEventListener('click', function() {
+            alert('লগইন পৃষ্ঠা খোলা হবে।');
+        });
+
+        document.querySelector('.btn-register').addEventListener('click', function() {
+            alert('রেজিস্ট্রেশন পৃষ্ঠা খোলা হবে।');
+        });
+
+        // Search functionality
+        document.querySelector('.search-bar button').addEventListener('click', function() {
+            const searchText = document.querySelector('.search-bar input').value;
+            if (searchText) {
+                alert(`"${searchText}" এর জন্য সার্চ করা হচ্ছে...`);
+            }
+        });
+
+        document.querySelector('.search-bar input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-bar button').click();
+            }
+        });
+
+        // App download buttons
+        document.querySelectorAll('.app-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const appName = this.textContent.includes('App Store') ? 'App Store' : 'Google Play';
+                alert(`${appName} এ রিডাইরেক্ট হবে।`);
+            });
+        });
+
+        // Animate product cards on scroll
+        window.addEventListener('scroll', function() {
+            document.querySelectorAll('.product-card').forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Add some interactivity to category cards
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const categoryName = this.querySelector('h3').textContent;
+                alert(`${categoryName} ক্যাটাগরিতে যাচ্ছেন...`);
+            });
+        });
+
+        // Promo banner button
+        document.querySelector('.promo-banner .btn-primary').addEventListener('click', function() {
+            alert('বিশেষ অফার পৃষ্ঠায় যাচ্ছেন...');
+        });
+
+        console.log('মাঠঘর ওয়েবসাইট সফলভাবে লোড হয়েছে!');
+    </script>
+</body>
+</html>
